@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber-Przybornik 99</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #050505; color: #e5e5e5; font-family: 'Inter', sans-serif; }
+        .cyber-card { background: linear-gradient(145deg, #0f0f0f, #1a1a1a); border-left: 4px solid #D4AF37; }
+        .rotating-ring { border: 2px solid #D4AF37; border-radius: 50%; animation: rotate 10s linear infinite; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- Header z Twoim "Cyber-Kompasem" -->
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-2xl font-bold text-white">LOGISTYKA <span class="text-yellow-500">99</span></h1>
+            <p class="text-xs text-gray-500 uppercase tracking-widest">System Operacyjny</p>
+        </div>
+        <div class="w-12 h-12 rotating-ring flex items-center justify-center text-[10px] text-yellow-500">99</div>
+    </div>
+
+    <!-- Szybkie dodawanie zlecenia -->
+    <div class="cyber-card p-4 rounded-xl mb-6 shadow-2xl">
+        <h2 class="text-sm font-semibold mb-3 text-yellow-500 uppercase">Nowe Zlecenie</h2>
+        <input type="text" placeholder="Nazwisko Zmarłego" class="w-full bg-black border border-gray-800 p-2 rounded mb-2 outline-none focus:border-yellow-500">
+        <input type="datetime-local" class="w-full bg-black border border-gray-800 p-2 rounded mb-2 outline-none focus:border-yellow-500">
+        <button class="w-full bg-yellow-600 text-black font-bold py-2 rounded uppercase text-sm hover:bg-yellow-500 transition">Dodaj do bazy</button>
+    </div>
+
+    <!-- Lista Aktywnych Zadań (Twoja Logistyka) -->
+    <div id="taskList">
+        <div class="cyber-card p-4 rounded-xl mb-4 opacity-90">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h3 class="text-lg font-bold">Kowalski Jan</h3>
+                    <p class="text-xs text-gray-400">Ceremonia: 12.04 | 14:00</p>
+                </div>
+                <span class="bg-yellow-900 text-yellow-400 text-[10px] px-2 py-1 rounded">W TOKU</span>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-black p-2 border border-gray-900 rounded">✅ TABLICZKA</div>
+                <div class="bg-black p-2 border border-gray-900 rounded text-gray-600">⬜ KRZYŻ</div>
+                <div class="bg-black p-2 border border-gray-900 rounded">✅ GARNITUR</div>
+                <div class="bg-black p-2 border border-gray-900 rounded text-gray-600">⬜ FOTO-KAPLICA</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
